@@ -1,0 +1,14 @@
+# krill.toml — package manifest (krill)
+[package]
+name = "wassert"
+version = "1.0.0"
+edition = "0.14"
+kind = "lib"
+description = "Assertions y mini test runner para Whale (sea exec)"
+license = "MIT"
+authors = ["checkly-dev"]
+keywords = ["test", "assert", "unit"]
+readme = "README.md"
+main = "src/lib.whale"
+
+[dependencies]

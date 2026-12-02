@@ -1,0 +1,48 @@
+// wassert 1.0 · checkly-dev
+fn wassert_info() ptr { return "wassert 1.0 · checkly-dev"; }
+
+fn wassert_eq_i(a: i64, b: i64, label: ptr) i64 {
+  if (a == b) {
+    say(concat("PASS ", label));
+    kv_incr("wassert:pass", 1);
+    return 1;
+  }
+  say(concat(concat(concat(concat("FAIL ", label), " got="), to_str(a)), concat(" want=", to_str(b))));
+  kv_incr("wassert:fail", 1);
+  return 0;
+}
+
+fn wassert_true(cond: i64, label: ptr) i64 {
+  if (cond != 0) {
+    say(concat("PASS ", label));
+    kv_incr("wassert:pass", 1);
+    return 1;
+  }
+  say(concat("FAIL ", label));
+  kv_incr("wassert:fail", 1);
+  return 0;
+}
+
+fn wassert_eq_s(a: ptr, b: ptr, label: ptr) i64 {
+  if (str_eq(a, b) == 1) {
+    say(concat("PASS ", label));
+    kv_incr("wassert:pass", 1);
+    return 1;
+  }
+  say(concat("FAIL ", label));
+  kv_incr("wassert:fail", 1);
+  return 0;
+}
+
+fn wassert_reset() i64 {
+  kv_set("wassert:pass", "0");
+  kv_set("wassert:fail", "0");
+  return 1;
+}
+
+fn wassert_summary() i64 {
+  var p: i64 = to_int(kv_get("wassert:pass"));
+  var f: i64 = to_int(kv_get("wassert:fail"));
+  say(concat(concat(concat("tests pass=", to_str(p)), " fail="), to_str(f)));
+  return f;
+}
